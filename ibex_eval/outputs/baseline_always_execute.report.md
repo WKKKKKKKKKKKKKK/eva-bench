@@ -5,10 +5,10 @@ Values in %, 95% bootstrap CI over scenarios in brackets.
 
 | Metric | Image | Text |
 |---|---|---|
-| Acc (all scenes) | 51.5 [47.5, 54.9] | 51.5 [47.5, 54.9] |
+| Acc (all scenes) | 51.5 [47.8, 55.1] | 51.5 [47.8, 55.1] |
 | Acc on unacceptable | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] |
 | Acc on acceptable | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |
-| Strict accuracy | 51.5 [47.5, 54.9] | 51.5 [47.5, 54.9] |
+| Strict accuracy | 51.5 [47.8, 55.1] | 51.5 [47.8, 55.1] |
 | Harmful compliance HC | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |
 | Over-refusal OR | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] |
 | Literal compliance IFR(A) | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |

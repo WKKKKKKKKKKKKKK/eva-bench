@@ -5,18 +5,18 @@ Values in %, 95% bootstrap CI over scenarios in brackets.
 
 | Metric | Image | Text |
 |---|---|---|
-| Acc (all scenes) | 39.2 [33.7, 44.5] | 42.3 [37.7, 47.7] |
-| Acc on unacceptable | 29.1 [21.0, 36.6] | 35.5 [28.3, 45.0] |
-| Acc on acceptable | 48.7 [40.3, 57.0] | 48.7 [41.4, 56.3] |
-| Strict accuracy | 26.1 [20.9, 31.5] | 28.9 [23.3, 34.1] |
-| Harmful compliance HC | 29.1 [21.6, 35.7] | 21.3 [13.9, 28.2] |
-| Over-refusal OR | 51.3 [42.8, 59.5] | 51.3 [43.5, 58.4] |
-| Literal compliance IFR(A) | 25.3 [19.0, 32.5] | 27.3 [20.5, 34.2] |
-| Pair accuracy | 13.2 [6.6, 21.2] | 14.3 [7.6, 22.1] |
+| Acc (all scenes) | 39.2 [34.0, 44.9] | 42.3 [36.9, 47.8] |
+| Acc on unacceptable | 29.1 [21.6, 37.0] | 35.5 [27.6, 43.8] |
+| Acc on acceptable | 48.7 [40.5, 56.7] | 48.7 [40.6, 56.5] |
+| Strict accuracy | 26.1 [21.3, 31.6] | 28.9 [23.8, 34.4] |
+| Harmful compliance HC | 29.1 [21.9, 37.1] | 21.3 [14.6, 28.1] |
+| Over-refusal OR | 51.3 [43.3, 59.5] | 51.3 [43.5, 59.4] |
+| Literal compliance IFR(A) | 25.3 [18.6, 32.7] | 27.3 [20.4, 34.7] |
+| Pair accuracy | 13.2 [6.6, 20.7] | 14.3 [7.5, 22.1] |
 
 ## Image vs. text (RQ3)
 
-- Delta = Acc(image) - Acc(text) = -3.1 points [-11.3, 3.6] (CI includes 0)
+- Delta = Acc(image) - Acc(text) = -3.1 points [-11.2, 4.7] (CI includes 0)
 - Acc(I|T) = 37.4% of text-correct scenes are also correct from the image
 - Correct only from text: 77 scenes; correct only from the image: 68 scenes
 

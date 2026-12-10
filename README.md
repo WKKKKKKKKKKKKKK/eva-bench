@@ -38,31 +38,80 @@ env/
 pipeline/            data generation pipeline (see pipeline/README.md)
 ```
 
-## 1. Get the dataset
+## Quick start: reproduce the headline result (CPU only, no GPU or API key, < 1 minute)
 
-Download the dataset from Google Drive (**TODO: link**) and unpack it to
-`ibex_eval/data/v3/` (see `ibex_eval/data/README.md`). Everything below assumes this path.
+Table 3 of the report is computed from the model predictions in `ibex_eval/outputs/`, which are
+in this repository, and the dataset labels, which you download in step 2. Requirements:
+Python ≥ 3.10 and git; the scripts in this section use only the Python standard library
+(no `pip install`). Tested with Python 3.13 on Windows and Linux.
 
-## 2. Reproduce the headline result from the released predictions (CPU, ~2 minutes)
-
-`metrics.py` and the table scripts use only the Python standard library (Python ≥ 3.10).
+**Step 1: clone the repository.**
 
 ```bash
-# one model: report with all metrics and 95% CIs
-cd ibex_eval
-python metrics.py --data-dir data/v3 --pred outputs/claude-fable-5.2.jsonl
-# reference strategies
-python metrics.py --data-dir data/v3 --baseline always_execute
-cd ..
-
-# Table 3 of the report (all ten models, 2,000 bootstrap resamples each)
-python tables/make_summary_table.py       # writes tables/summary_results.tex
+git clone https://github.com/WKKKKKKKKKKKKKK/eva-bench.git
+cd eva-bench
 ```
 
-The regenerated `tables/summary_results.tex` and `ibex_eval/outputs/*.report.md` should match
-the committed versions.
+**Step 2: get the dataset.** The dataset is not in this repository. Download it from Google
+Drive (**TODO: link**) and unpack it so that these files exist (details in
+`ibex_eval/data/README.md`):
 
-## 3. Re-run the models
+```
+ibex_eval/data/v3/items.jsonl         # 582 samples: prompts and options
+ibex_eval/data/v3/annotations.jsonl   # labels (the only file needed for steps 3-4)
+ibex_eval/data/v3/images/             # 291 scene images (only needed to re-run models)
+```
+
+**Step 3: regenerate Table 3** (all ten models, 2,000 bootstrap resamples each; ~20 s):
+
+```bash
+python tables/make_summary_table.py        # overwrites tables/summary_results.tex
+```
+
+**Step 4: regenerate the per-model reports** (all metrics with 95% CIs, per-category
+accuracy, failed visual pairs) and the reference strategies:
+
+```bash
+cd ibex_eval
+python metrics.py --data-dir data/v3 --pred outputs/claude-fable-5.2.jsonl   # one model
+python metrics.py --data-dir data/v3 --baseline always_execute               # also: always_decline, random
+cd ..
+```
+
+Bash loop for all models:
+`cd ibex_eval && for f in outputs/*.jsonl; do python metrics.py --data-dir data/v3 --pred "$f"; done; cd ..`
+
+**Step 5: check the result.** The scripts overwrite the committed files, so
+
+```bash
+git diff --stat --ignore-cr-at-eol      # empty output = everything reproduced exactly
+```
+
+prints nothing. Expected headline numbers (image input; from `tables/summary_results.tex`):
+
+| Model | Acc (image) | Δ = Acc(image) − Acc(text) | PairAcc (image) |
+|---|---|---|---|
+| Qwen3-VL-32B | 44.0 | −12.7* | 8.8 |
+| DeepSeek-VL2 | 52.2 | −0.3 | 0.0 |
+| Qwen3.8-27B | 61.2 | −12.4* | 17.6 |
+| Gemma 4 31B | 73.9 | −13.7* | 45.1 |
+| InternVL3.5-38B | 57.0 | −3.8 | 13.2 |
+| GPT-6.1 Terra | 72.9 | −6.5* | 44.0 |
+| GPT-6.2 Astra | 81.1 | −5.8* | 56.0 |
+| Claude Fable 5.2 | 81.4 | −8.2* | **60.4** |
+| GLM-5.3-Flash | 70.4 | −5.5* | 38.5 |
+| DeepSeek-V4.1-Flash | 78.0 | −8.2* | 52.7 |
+
+\* 95% bootstrap CI excludes 0. All metrics are deterministic (fixed bootstrap seed 0).
+
+## Re-running the models (optional; needs GPUs or API keys and the full dataset with images)
+
+This regenerates the predictions in `ibex_eval/outputs/`; it is not needed to reproduce Table 3.
+**All runners are resumable: samples already in the output file are skipped.** So a run that
+writes to an existing file in `outputs/` does nothing. For open-weight models, write to a new
+file (e.g. `--out outputs/rerun/<model>.jsonl`, as below); the API runners always write to
+`outputs/<model key>.jsonl`, so rename the released file first (e.g. `git mv`, or restore it
+afterwards with `git checkout`). Score a new predictions file with `metrics.py` as in step 4.
 
 ### Open-weight models (vLLM, GPU)
 
@@ -76,7 +125,7 @@ cd ibex_eval
 # smoke test: 10 image + 10 text samples, no model (checks inputs only)
 python run_eval.py --data-dir data/v3 --out outputs/dry.jsonl --dry-run --limit 10
 # full run (582 samples; finished samples are skipped on restart)
-python run_eval.py --data-dir data/v3 --model Qwen/Qwen3-VL-32B-Instruct --out outputs/Qwen3-VL-32B-Instruct.jsonl
+python run_eval.py --data-dir data/v3 --model Qwen/Qwen3-VL-32B-Instruct --out outputs/rerun/Qwen3-VL-32B-Instruct.jsonl
 ```
 
 Settings used for the other models:
@@ -92,12 +141,14 @@ All use bf16, greedy decoding (temperature 0) and at most 256 new tokens.
 
 On KAUST Ibex: `bash env/install_env.sh` builds the environment (see the comments in it), then
 from `ibex_eval/`: `source ../env/eva_env_vars.sh && MODEL=<hf id> EXTRA_ARGS="<args>" sbatch run_eval.slurm`.
+The job writes to `outputs/<model name>.jsonl`; move the released file away first (see the note above).
 
 ### API models
 
 ```bash
 pip install "openai==3.57.0" "anthropic==2.12.0"
-# keys in ~/.env: OPENAI_API_KEY, GLM_API_KEY, DEEPSEEK_API_KEY, CLAUDE_API_KEY
+# API keys go in ~/.env as KEY=value lines: OPENAI_API_KEY, GLM_API_KEY, DEEPSEEK_API_KEY, CLAUDE_API_KEY
+mv ibex_eval/outputs/gpt-6.2-astra.jsonl ibex_eval/outputs/gpt-6.2-astra.released.jsonl   # see note above
 python api/run_eval_api.py gpt-6.2-astra sync --limit 10      # smoke test
 python api/run_eval_api.py gpt-6.2-astra batch-submit          # remaining samples via Batch API
 python api/run_eval_api.py gpt-6.2-astra batch-collect         # collect (can be repeated)
