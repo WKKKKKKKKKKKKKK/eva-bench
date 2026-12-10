@@ -35,7 +35,8 @@ tables/
   *.tex                   the generated tables
 env/
   install_env.sh, eva_env_vars.sh, download_models_nov25.sh, requirements.lock.txt
-pipeline/            data generation pipeline (see pipeline/README.md)
+pipeline/            data generation pipeline `evapipe`, its prompts and the team's curation files
+                     (see pipeline/README.md; not needed to reproduce the results)
 ```
 
 ## Quick start: reproduce the headline result (CPU only, no GPU or API key, < 1 minute)

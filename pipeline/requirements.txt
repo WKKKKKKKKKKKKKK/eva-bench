@@ -1,0 +1,5 @@
+# Python 3.10+
+requests
+pyyaml
+pillow
+openai>=1.60

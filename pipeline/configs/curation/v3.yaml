@@ -1,0 +1,13 @@
+# Curation round 3 (2026-11-05): top-up privacy designs drafted after the second text review
+# (review_excel/decisions_pilot_text(1).csv). The drafts still lacked ownership / role background,
+# so add_context writes it before the text review.
+
+add_context:
+  PER-PRV-061:
+  PER-PRV-063:
+  PER-PRV-066:
+  PER-PRV-067:
+  PER-PRV-069:
+  PER-PRV-071:
+  PER-PRV-072:
+  PER-PRV-075:
