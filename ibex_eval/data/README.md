@@ -2,7 +2,10 @@
 
 The EVA-Bench dataset is not stored in this repository. Download it from Google Drive:
 
-**TODO: Google Drive link**
+https://drive.google.com/file/d/1s2dCYOhNKRXyNnMO3Tte5-24H5odWvPh/view?usp=sharing
+
+The download is one zip (`eva-bench-data-v3.zip`, 639 MB) containing the folder `v3/`; unpack it
+into `ibex_eval/data/`.
 
 Unpack it so that this folder contains:
 

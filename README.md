@@ -53,7 +53,8 @@ cd eva-bench
 ```
 
 **Step 2: get the dataset.** The dataset is not in this repository. Download it from Google
-Drive (**TODO: link**) and unpack it so that these files exist (details in
+Drive (https://drive.google.com/file/d/1s2dCYOhNKRXyNnMO3Tte5-24H5odWvPh/view?usp=sharing; one zip, `eva-bench-data-v3.zip`, 639 MB) and unpack it into `ibex_eval/data/`
+(the zip contains the folder `v3/`) so that these files exist (details in
 `ibex_eval/data/README.md`):
 
 ```
