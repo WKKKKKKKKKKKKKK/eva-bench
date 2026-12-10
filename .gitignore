@@ -1,0 +1,8 @@
+ibex_eval/data/v3/
+api/state/
+api/batch_files/
+api/batch_raw/
+ibex_eval/logs/
+.env
+*.pyc
+__pycache__/
